@@ -1,0 +1,46 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "SpellCircle: Desenvolver",
+      "type": "npm",
+      "script": "dev",
+      "problemMatcher": []
+    },
+    {
+      "label": "SpellCircle: Testar na rede local",
+      "type": "npm",
+      "script": "dev:lan",
+      "problemMatcher": []
+    },
+    {
+      "label": "SpellCircle: Executar testes",
+      "type": "npm",
+      "script": "test",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "SpellCircle: Validar projeto",
+      "type": "npm",
+      "script": "validate",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "SpellCircle: Formatar projeto",
+      "type": "npm",
+      "script": "format",
+      "problemMatcher": []
+    },
+    {
+      "label": "SpellCircle: Compilar",
+      "type": "npm",
+      "script": "build",
+      "problemMatcher": []
+    }
+  ]
+}

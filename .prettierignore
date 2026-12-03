@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.wrangler/
+
+package-lock.json
+
+public/artworks/
+public/frames/
+public/icons/
+public/board/
+public/audio/

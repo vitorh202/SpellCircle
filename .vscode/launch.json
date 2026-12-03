@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+
+  "configurations": [
+    {
+      "name": "SpellCircle - Debug Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}"
+    },
+    {
+      "name": "SpellCircle - Debug Edge",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}"
+    }
+  ]
+}

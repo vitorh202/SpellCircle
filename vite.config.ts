@@ -11,9 +11,18 @@ export default defineConfig({
   server: {
     host: 'localhost',
     port: 5173,
+    strictPort: true,
+    open: false,
+  },
+
+  preview: {
+    host: 'localhost',
+    port: 4173,
+    strictPort: true,
   },
 
   build: {
     outDir: 'dist',
+    sourcemap: false,
   },
 })

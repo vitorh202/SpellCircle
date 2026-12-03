@@ -4,6 +4,8 @@ import { Link, Outlet } from 'react-router-dom'
 import MainNavigation from '../components/navigation/MainNavigation'
 import { ROUTES } from '../navigation/navigation'
 
+import { appConfig } from '../../shared/config/appConfig'
+
 export default function MainLayout() {
   return (
     <div
@@ -38,7 +40,7 @@ export default function MainLayout() {
               className="text-xl font-bold
                 tracking-wide text-white"
             >
-              SpellCircle
+              {appConfig.name}
             </h1>
 
             <p
@@ -94,7 +96,7 @@ export default function MainLayout() {
               px-3 py-1 text-xs font-medium
               tracking-widest text-violet-300"
           >
-            ALPHA
+             {appConfig.isDevelopment ? 'DEV' : 'ALPHA'}
           </span>
         </header>
 
