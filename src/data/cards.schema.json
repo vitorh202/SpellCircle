@@ -1,0 +1,167 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SpellCircle Card Catalog",
+  "description": "Schema oficial do catálogo de cartas do SpellCircle.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "cards"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/card"
+      }
+    }
+  },
+  "definitions": {
+    "element": {
+      "type": "string",
+      "enum": [
+        "fogo",
+  "agua",
+  "luz",
+  "terra",
+  "natureza",
+  "alma",
+  "crono",
+  "mente",
+  "trevas"
+      ]
+    },
+    "stat": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "effect": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "nome",
+        "tipo",
+        "art",
+        "descrição",
+        "efeito"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "magia",
+            "reação",
+            "equipamento",
+            "item",
+            "aura"
+          ]
+        },
+        "subtype": {
+          "type": "string",
+          "minLength": 1
+        },
+        "element": {
+          "$ref": "#/definitions/element"
+        },
+        "artwork": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "saturation": {
+          "$ref": "#/definitions/stat"
+        },
+        "power": {
+          "$ref": "#/definitions/stat"
+        },
+        "resistance": {
+          "$ref": "#/definitions/stat"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/effect"
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "description": "Magia",
+          "properties": {
+            "type": { "const": "magia" }
+          },
+          "required": [
+            "element",
+            "saturation"
+          ]
+        },
+        {
+          "description": "Reação",
+          "properties": {
+            "type": { "const": "reação" },
+            "power": false,
+            "resistance": false
+          },
+          "required": [
+            "element",
+            "saturation"
+          ]
+        },
+        {
+          "description": "Equipamento",
+          "properties": {
+            "type": { "const": "equipamento"},
+            "element": false,
+            "saturation": false
+          },
+          "required": [
+            "subtype"
+          ]
+        },
+        {
+          "description": "Item",
+          "properties": {
+            "type": { "const": "item" },
+            "element": false,
+            "saturation": false,
+            "power": false,
+            "resistance": false
+          }
+        },
+        {
+          "description": "Aura",
+          "properties": {
+            "type": { "const": "aura" },
+            "subtype": {
+              "enum": ["benção", "maldição"]
+            },
+            "element": false,
+            "saturation": false,
+            "power": false,
+            "resistance": false
+          },
+          "required": [
+            "subtype"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,41 +1,50 @@
 {
     "editor.formatOnSave": true,
-  
+
     "editor.defaultFormatter": "esbenp.prettier-vscode",
-  
+
     "editor.codeActionsOnSave": {
       "source.fixAll.eslint": "explicit"
     },
-  
+
     "editor.tabSize": 2,
     "editor.insertSpaces": true,
-  
+
     "editor.rulers": [100],
-  
+
     "files.encoding": "utf8",
     "files.eol": "\n",
-  
+
     "files.trimTrailingWhitespace": true,
     "files.insertFinalNewline": true,
-  
+
     "typescript.tsdk": "node_modules/typescript/lib",
-  
+
     "editor.quickSuggestions": {
       "strings": "on"
     },
-  
+
     "files.exclude": {
       "**/.gitkeep": true
     },
-  
+
     "search.exclude": {
       "**/node_modules": true,
       "**/dist": true,
       "**/coverage": true,
       "**/.wrangler": true
     },
-  
+
+    "json.schemas": [
+      {
+        "fileMatch": ["/src/data/cards.json"],
+        "url": "./src/data/cards.schema.json"
+      }
+    ],
+
     "[markdown]": {
       "files.trimTrailingWhitespace": false
     }
+
   }
+
