@@ -27,10 +27,10 @@ describe('SpellCircle - Card Catalog', () => {
   })
 
   it('deve retornar somente cartas do tipo solicitado', () => {
-    const spells = getCardsByType('magia')
+    const spells = getCardsByType('spell')
 
     expect(
-      spells.every((card) => card.type === 'magia'),
+      spells.every((card) => card.type === 'spell'),
     ).toBe(true)
   })
 

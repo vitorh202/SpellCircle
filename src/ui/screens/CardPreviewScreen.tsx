@@ -28,7 +28,7 @@ const previewCards: readonly CardDefinition[] = [
     ...baseCard,
     id: 1,
     name: 'Chama Arcana',
-    type: 'magia',
+    type: 'spell',
     subtype: 'offensive',
     element: 'fire',
     saturation: 2,
@@ -40,7 +40,7 @@ const previewCards: readonly CardDefinition[] = [
     ...baseCard,
     id: 2,
     name: 'Barreira Aquática',
-    type: 'magia',
+    type: 'spell',
     subtype: 'defensive',
     element: 'water',
     saturation: 2,
@@ -52,7 +52,7 @@ const previewCards: readonly CardDefinition[] = [
     ...baseCard,
     id: 3,
     name: 'Reflexo Arcano',
-    type: 'reação',
+    type: 'reaction',
     element: 'light',
     saturation: 1,
     description:
@@ -62,7 +62,7 @@ const previewCards: readonly CardDefinition[] = [
     ...baseCard,
     id: 4,
     name: 'Cajado das Chamas',
-    type: 'equipamento',
+    type: 'equipment',
     subtype: 'focus',
     power: 3,
     resistance: 2,
@@ -90,7 +90,7 @@ const previewCards: readonly CardDefinition[] = [
     id: 7,
     name: 'Bênção da Luz',
     type: 'aura',
-    subtype: 'benção',
+    subtype: 'blessing',
     description:
       'Suas magias recebem +1 {RES}.',
   },
@@ -99,7 +99,7 @@ const previewCards: readonly CardDefinition[] = [
     id: 8,
     name: 'Maldição Abissal',
     type: 'aura',
-    subtype: 'maldição',
+    subtype: 'curse',
     description:
       'As magias do adversário perdem 1 {POD}.',
   },
@@ -113,7 +113,7 @@ const elementPreviewCards: readonly CardDefinition[] =
 
     name: `Magia de ${element}`,
 
-    type: 'magia',
+    type: 'spell',
     subtype: 'offensive',
 
     element,

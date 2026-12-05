@@ -31,9 +31,9 @@ const CARD_FRAMES: Record<
   Exclude<CardType, 'aura'>,
   string
 > = {
-  magia: 'spell.webp',
-  reação: 'reaction.webp',
-  equipamento: 'equipment.webp',
+  spell: 'spell.webp',
+  reaction: 'reaction.webp',
+  equipment: 'equipment.webp',
   item: 'item.webp',
 }
 
@@ -41,7 +41,7 @@ export function getCardFrame(
   card: CardDefinition,
 ): string {
   if (card.type === 'aura') {
-    return card.subtype === 'benção'
+    return card.subtype === 'blessing'
       ? 'blessing.webp'
       : 'curse.webp'
   }
@@ -54,9 +54,9 @@ export function getCardFrame(
 // ==================================================
 
 const CARD_TYPE_LABELS: Record<CardType, string> = {
-  magia: 'Magia',
-  reação: 'Reação',
-  equipamento: 'Equipamento',
+  spell: 'Magia',
+  reaction: 'Reação',
+  equipment: 'Equipamento',
   item: 'Item',
   aura: 'Aura',
 }

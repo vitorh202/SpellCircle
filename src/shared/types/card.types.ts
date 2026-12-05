@@ -3,24 +3,24 @@ import type {
     CardInstanceId,
     Element,
   } from './common.types'
-  
+
   import type { EffectDefinition } from './effect.types'
-  
+
   /**
    * Tipos de cartas.
    */
   export const CARD_TYPES = [
-    'magia',
-    'reação',
-    'equipamento',
+    'spell',
+    'reaction',
+    'equipment',
     'item',
     'aura',
   ] as const
-  
+
   export type CardType = (typeof CARD_TYPES)[number]
-  
-  export type AuraSubtype = 'benção' | 'maldição'
-  
+
+  export type AuraSubtype = 'blessing' | 'curse'
+
   /**
    * Atributos originais de uma carta.
    */
@@ -28,7 +28,7 @@ import type {
     readonly power?: number
     readonly resistance?: number
   }
-  
+
   /**
    * Proíbe atributos de combate em determinados tipos.
    */
@@ -36,7 +36,7 @@ import type {
     readonly power?: never
     readonly resistance?: never
   }
-  
+
   /**
    * Informações comuns a todas as cartas.
    */
@@ -49,27 +49,27 @@ import type {
     readonly subtype?: string
     readonly effects: readonly EffectDefinition[]
   }
-  
+
   /**
    * Magia.
    */
   export interface SpellCardDefinition
     extends BaseCardDefinition, CardAttributes {
-    readonly type: 'magia'
+    readonly type: 'spell'
     readonly element: Element
     readonly saturation: number
   }
-  
+
   /**
    * Reação.
    */
   export interface ReactionCardDefinition
     extends BaseCardDefinition, WithoutCombatStats {
-    readonly type: 'reação'
+    readonly type: 'reaction'
     readonly element: Element
     readonly saturation: number
   }
-  
+
   /**
    * Equipamento.
    *
@@ -77,12 +77,12 @@ import type {
    */
   export interface EquipmentCardDefinition
     extends BaseCardDefinition, CardAttributes {
-    readonly type: 'equipamento'
+    readonly type: 'equipment'
     readonly subtype: string
     readonly element?: Element
     readonly saturation?: never
   }
-  
+
   /**
    * Item comum.
    */
@@ -92,8 +92,8 @@ import type {
     readonly element?: never
     readonly saturation?: never
   }
-  
-  
+
+
   /**
    * Aura: bênção ou maldição.
    */
@@ -104,7 +104,7 @@ import type {
     readonly element?: never
     readonly saturation?: never
   }
-  
+
   /**
    * Representa qualquer carta oficial do jogo.
    */
@@ -114,7 +114,7 @@ import type {
     | EquipmentCardDefinition
     | ItemCardDefinition
     | AuraCardDefinition
-  
+
   /**
    * Catálogo oficial de cartas.
    */
@@ -122,7 +122,7 @@ import type {
     readonly version: string
     readonly cards: readonly CardDefinition[]
   }
-  
+
   /**
    * Cópia individual de uma carta durante o duelo.
    *
@@ -132,4 +132,3 @@ import type {
     readonly instanceId: CardInstanceId
     readonly cardId: CardId
   }
-  

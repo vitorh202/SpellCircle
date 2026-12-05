@@ -1,4 +1,39 @@
 {
-    "version": "0.0.0",
-    "cards": []
-  }
+  "version": "0.0.1",
+  "cards": [
+    {
+      "id": 1,
+      "name": "Chama Arcana",
+      "type": "spell",
+      "subtype": "offensive",
+      "element": "fire",
+      "artwork": "0001.webp",
+      "description": "Acertar: aplica 1 Queimando ao adversário.",
+      "saturation": 2,
+      "power": 4,
+      "effects": []
+    },
+    {
+      "id": 2,
+      "name": "Barreira Aquática",
+      "type": "spell",
+      "subtype": "defensive",
+      "element": "water",
+      "artwork": "0002.webp",
+      "description": "Proteger: recebe +2 {RES} e reduz sua {SAT} em 1.",
+      "saturation": 2,
+      "resistance": 4,
+      "effects": []
+    },
+    {
+      "id": 3,
+      "name": "Reflexo Arcano",
+      "type": "reaction",
+      "element": "light",
+      "artwork": "0003.webp",
+      "description": "A magia recebe +2 {POD}.",
+      "saturation": 1,
+      "effects": []
+    }
+  ]
+}

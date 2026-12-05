@@ -7,6 +7,7 @@ import SectionScreen from './ui/screens/SectionScreen'
 import NotFoundScreen from './ui/screens/NotFoundScreen'
 import DevelopmentScreen from './ui/screens/DevelopmentScreen'
 import CardPreviewScreen from './ui/screens/CardPreviewScreen'
+import LibraryScreen from './ui/screens/LibraryScreen'
 
 import {
   ROUTES,
@@ -25,13 +26,20 @@ function App() {
           element={<HomeScreen />}
         />
 
-        {sectionItems.map((item) => (
+      {sectionItems
+        .filter((item) => item.path !== ROUTES.LIBRARY)
+        .map((item) => (
           <Route
             key={item.path}
             path={item.path}
             element={<SectionScreen item={item} />}
           />
         ))}
+
+      <Route
+        path={ROUTES.LIBRARY}
+        element={<LibraryScreen />}
+      />
 
         <Route
           path="*"

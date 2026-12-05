@@ -417,11 +417,11 @@
       "additionalProperties": false,
       "required": [
         "id",
-        "nome",
-        "tipo",
-        "art",
-        "descrição",
-        "efeito"
+        "name",
+        "type",
+        "artwork",
+        "description",
+        "effects"
       ],
       "properties": {
         "id": {
@@ -436,9 +436,9 @@
         "type": {
           "type": "string",
           "enum": [
-            "magia",
-            "reação",
-            "equipamento",
+            "spell",
+            "reaction",
+            "equipament",
             "item",
             "aura"
           ]
@@ -488,7 +488,7 @@
         {
           "description": "Magia",
           "properties": {
-            "type": { "const": "magia" }
+            "type": { "const": "spell" }
           },
           "required": [
             "element",
@@ -498,7 +498,7 @@
         {
           "description": "Reação",
           "properties": {
-            "type": { "const": "reação" },
+            "type": { "const": "reaction" },
             "power": false,
             "resistance": false
           },
@@ -510,7 +510,7 @@
         {
           "description": "Equipamento",
           "properties": {
-            "type": { "const": "equipamento"},
+            "type": { "const": "equipament"},
             "element": false,
             "saturation": false
           },
@@ -533,7 +533,7 @@
           "properties": {
             "type": { "const": "aura" },
             "subtype": {
-              "enum": ["benção", "maldição"]
+              "enum": ["blessing", "curse"]
             },
             "element": false,
             "saturation": false,
