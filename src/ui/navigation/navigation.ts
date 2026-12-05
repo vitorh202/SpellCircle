@@ -6,9 +6,9 @@ import {
     LibraryBig,
     Settings,
   } from 'lucide-react'
-  
+
   import type { LucideIcon } from 'lucide-react'
-  
+
   export const ROUTES = {
     HOME: '/',
     MULTIPLAYER: '/multiplayer',
@@ -17,15 +17,16 @@ import {
     LIBRARY: '/library',
     SETTINGS: '/settings',
     DEVELOPMENT: '/dev',
+    CARD_PREVIEW: '/dev/cards',
   } as const
-  
+
   export interface NavigationItem {
     readonly path: string
     readonly label: string
     readonly description: string
     readonly icon: LucideIcon
   }
-  
+
   export const sectionItems: readonly NavigationItem[] = [
     {
       path: ROUTES.MULTIPLAYER,
@@ -58,7 +59,7 @@ import {
       icon: Settings,
     },
   ]
-  
+
   export const navigationItems: readonly NavigationItem[] = [
     {
       path: ROUTES.HOME,

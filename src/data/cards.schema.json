@@ -448,7 +448,18 @@
           "minLength": 1
         },
         "element": {
-          "$ref": "#/definitions/element"
+          "type": "string",
+          "enum": [
+            "crono",
+            "darkness",
+            "earth",
+            "fire",
+            "light",
+            "mind",
+            "nature",
+            "soul",
+            "water"
+          ]
         },
         "artwork": {
           "type": "string",

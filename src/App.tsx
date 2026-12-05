@@ -6,6 +6,7 @@ import HomeScreen from './ui/screens/HomeScreen'
 import SectionScreen from './ui/screens/SectionScreen'
 import NotFoundScreen from './ui/screens/NotFoundScreen'
 import DevelopmentScreen from './ui/screens/DevelopmentScreen'
+import CardPreviewScreen from './ui/screens/CardPreviewScreen'
 
 import {
   ROUTES,
@@ -41,10 +42,18 @@ function App() {
 
       {/* Rotas exclusivas de desenvolvimento */}
       {import.meta.env.DEV && (
+            <>
         <Route
           path={ROUTES.DEVELOPMENT}
           element={<DevelopmentScreen />}
         />
+
+        <Route
+        path={ROUTES.CARD_PREVIEW}
+        element={<CardPreviewScreen />}
+      />
+        </>
+
       )}
 
     </Routes>

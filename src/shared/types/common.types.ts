@@ -26,15 +26,15 @@ export type GameRevision = number
  * Elementos iniciais do SpellCircle.
  */
 export const ELEMENTS = [
-  'fogo',
-  'agua',
-  'luz',
-  'terra',
-  'natureza',
-  'alma',
   'crono',
-  'mente',
-  'trevas',
+  'darkness',
+  'earth',
+  'fire',
+  'light',
+  'mind',
+  'nature',
+  'soul',
+  'water',
 ] as const
 
 export type Element = (typeof ELEMENTS)[number]
