@@ -36,9 +36,381 @@
       "type": "integer",
       "minimum": 0
     },
+    "playerTarget": {
+      "enum": ["controller", "opponent"]
+    },
+    "cardTarget": {
+      "enum": ["source", "attack_card", "defense_card"]
+    },
+    "duration": {
+      "enum": [
+        "end_of_turn",
+        "start_of_controller_next_turn",
+        "while_source_active",
+        "permanent"
+      ]
+    },
+    "numericValue": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "target", "stat"],
+          "properties": {
+            "type": { "const": "player_stat" },
+            "target": {
+              "$ref": "#/definitions/playerTarget"
+            },
+            "stat": {
+              "enum": [
+                "life",
+                "saturation",
+                "saturation_capacity"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "target", "stat"],
+          "properties": {
+            "type": { "const": "card_stat" },
+            "target": {
+              "$ref": "#/definitions/cardTarget"
+            },
+            "stat": {
+              "enum": ["power", "resistance"]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "key"],
+          "properties": {
+            "type": { "const": "event_value" },
+            "key": {
+              "enum": [
+                "damage_dealt",
+                "damage_prevented",
+                "excess_defense"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "operator",
+            "left",
+            "right"
+          ],
+          "properties": {
+            "type": { "const": "calculation" },
+            "operator": {
+              "enum": [
+                "add",
+                "subtract",
+                "multiply",
+                "min",
+                "max"
+              ]
+            },
+            "left": {
+              "$ref": "#/definitions/numericValue"
+            },
+            "right": {
+              "$ref": "#/definitions/numericValue"
+            }
+          }
+        }
+      ]
+    },
+    "nonNegativeValue": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/numericValue"
+        },
+        {
+          "not": {
+            "type": "integer",
+            "maximum": -1
+          }
+        }
+      ]
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "left",
+            "operator",
+            "right"
+          ],
+          "properties": {
+            "type": { "const": "compare" },
+            "left": {
+              "$ref": "#/definitions/numericValue"
+            },
+            "operator": {
+              "enum": ["eq", "neq", "gt", "gte", "lt", "lte"]
+            },
+            "right": {
+              "$ref": "#/definitions/numericValue"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "target", "statusId"],
+          "properties": {
+            "type": { "const": "has_status" },
+            "target": {
+              "$ref": "#/definitions/playerTarget"
+            },
+            "statusId": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "conditions"],
+          "properties": {
+            "type": {
+              "enum": ["all", "any"]
+            },
+            "conditions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/definitions/condition"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "condition"],
+          "properties": {
+            "type": { "const": "not" },
+            "condition": {
+              "$ref": "#/definitions/condition"
+            }
+          }
+        }
+      ]
+    },
+    "effectCost": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "saturation": {
+          "$ref": "#/definitions/stat"
+        },
+        "exhaust": {
+          "type": "boolean"
+        }
+      }
+    },
+    "action": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "target", "amount"],
+          "properties": {
+            "type": {
+              "enum": ["damage", "heal", "draw"]
+            },
+            "target": {
+              "$ref": "#/definitions/playerTarget"
+            },
+            "amount": {
+              "$ref": "#/definitions/nonNegativeValue"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "target", "amount"],
+          "properties": {
+            "type": { "const": "modify_saturation" },
+            "target": {
+              "$ref": "#/definitions/playerTarget"
+            },
+            "amount": {
+              "$ref": "#/definitions/numericValue"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "target",
+            "stat",
+            "amount",
+            "duration"
+          ],
+          "properties": {
+            "type": { "const": "modify_stat" },
+            "target": {
+              "$ref": "#/definitions/cardTarget"
+            },
+            "stat": {
+              "enum": ["power", "resistance"]
+            },
+            "amount": {
+              "$ref": "#/definitions/numericValue"
+            },
+            "duration": {
+              "$ref": "#/definitions/duration"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "target",
+            "statusId",
+            "amount"
+          ],
+          "properties": {
+            "type": { "const": "apply_status" },
+            "target": {
+              "$ref": "#/definitions/playerTarget"
+            },
+            "statusId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "amount": {
+              "$ref": "#/definitions/nonNegativeValue"
+            },
+            "duration": {
+              "$ref": "#/definitions/duration"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "target", "statusId"],
+          "properties": {
+            "type": { "const": "remove_status" },
+            "target": {
+              "$ref": "#/definitions/playerTarget"
+            },
+            "statusId": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "target"],
+          "properties": {
+            "type": { "const": "destroy_card" },
+            "target": {
+              "$ref": "#/definitions/cardTarget"
+            }
+          }
+        }
+      ]
+    },
     "effect": {
       "type": "object",
-      "additionalProperties": true
+      "additionalProperties": false,
+      "required": ["trigger", "actions"],
+      "properties": {
+        "trigger": {
+          "enum": [
+            "on_activate",
+            "on_hit",
+            "on_protect",
+            "activated",
+            "on_equip",
+            "on_destroyed",
+            "on_turn_start",
+            "on_turn_end",
+            "after_damage_calculation",
+            "continuous"
+          ]
+        },
+        "condition": {
+          "$ref": "#/definitions/condition"
+        },
+        "cost": {
+          "$ref": "#/definitions/effectCost"
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/action"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "trigger": { "const": "activated" }
+            }
+          },
+          "else": {
+            "properties": {
+              "cost": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "trigger": { "const": "continuous" }
+            }
+          },
+          "then": {
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["type", "duration"],
+                  "properties": {
+                    "type": {
+                      "const": "modify_stat"
+                    },
+                    "duration": {
+                      "const": "while_source_active"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "card": {
       "type": "object",
