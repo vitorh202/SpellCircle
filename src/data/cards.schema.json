@@ -477,6 +477,11 @@
         "resistance": {
           "$ref": "#/definitions/stat"
         },
+        "collection": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
         "effects": {
           "type": "array",
           "items": {

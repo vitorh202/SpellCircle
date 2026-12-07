@@ -1,6 +1,7 @@
 export const ASSET_PATHS = {
   ARTWORKS: '/artworks',
   FRAMES: '/frames',
+  COLLECTIONS: '/collections',
 
   ICONS: {
     ELEMENTS: '/icons/elements',

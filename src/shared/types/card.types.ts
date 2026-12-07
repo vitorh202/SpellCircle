@@ -48,6 +48,7 @@ import type {
     readonly artwork: string
     readonly subtype?: string
     readonly effects: readonly EffectDefinition[]
+    readonly collection?: string
   }
 
   /**

@@ -31,3 +31,9 @@ export function getMusicPath(filename: string): string {
 export function getSoundEffectPath(filename: string): string {
   return `${ASSET_PATHS.AUDIO.EFFECTS}/${filename}`
 }
+
+export function getCollectionImagePath(
+  filename: string,
+): string {
+  return `${ASSET_PATHS.COLLECTIONS}/${filename}`
+}

@@ -16,6 +16,8 @@ export interface NumericRange {
 export interface CardFilters {
   readonly query: string
 
+  readonly collection: string | null | undefined
+
   readonly type: CardType | 'all'
   readonly subtype: string
 
@@ -49,6 +51,8 @@ export const DEFAULT_CARD_FILTERS: CardFilters = {
 
   element: 'all',
 
+  collection: undefined,
+
   saturation: {
     min: undefined,
     max: undefined,
@@ -66,6 +70,7 @@ export const DEFAULT_CARD_FILTERS: CardFilters = {
 }
 
 export const DEFAULT_CARD_SORT: CardSort = 'id-asc'
+
 
 export const CARD_SORT_OPTIONS: readonly {
   value: CardSort
@@ -142,6 +147,21 @@ export function filterCards(
   const query = normalizeCardText(filters.query)
 
   return cards.filter((card) => {
+
+    // Filtro por colecao
+
+    if (filters.collection === null) {
+      if (card.collection !== undefined) {
+        return false
+      }
+    } else if (
+      filters.collection !== undefined &&
+      card.collection !== filters.collection
+    ) {
+      return false
+    }
+
+
     // Pesquisa por nome
 
     if (

@@ -10,6 +10,7 @@ import {
 
 import { CardRenderer } from '../components/cards'
 import CardFiltersPanel from '../components/cards/CardFilters'
+import CollectionSelector from '../components/cards/CollectionSelector'
 
 import {
   getAllCards,
@@ -118,6 +119,18 @@ export default function LibraryScreen() {
       ) : (
         <>
           {/* PESQUISA E FILTROS */}
+
+          <CollectionSelector
+            cards={cards}
+            value={filters.collection}
+            onChange={(collection) =>
+              setFilters((previous) => ({
+                ...previous,
+                collection,
+                subtype: '',
+              }))
+            }
+          />
 
           <CardFiltersPanel
             cards={cards}

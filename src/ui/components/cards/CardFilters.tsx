@@ -164,8 +164,20 @@ export default function CardFiltersPanel({
   onChange,
   onSortChange,
 }: CardFiltersProps) {
+  const collectionCards = cards.filter((card) => {
+    if (filters.collection === undefined) {
+      return true
+    }
+
+    if (filters.collection === null) {
+      return card.collection === undefined
+    }
+
+    return card.collection === filters.collection
+  })
+
   const subtypes = getAvailableSubtypes(
-    cards,
+    collectionCards,
     filters.type,
   )
 
