@@ -45,12 +45,15 @@
     --type-width: 48%;
     --type-height: 5%;
 
+
+
     /* Descricao */
 
     --description-left: 12%;
-    --description-top: 60%;
     --description-width: 76%;
-    --description-height: 20%;
+    --description-top: 60%;
+    --description-bottom: 8%;
+    font-size: 6cqw;
 
     /* Posicao central dos atributos */
 
@@ -225,25 +228,92 @@
      TEXTO DOS EFEITOS
      ================================================== */
 
-  .sc-card__description { /* Descrição */
-    position: absolute;
+   /* ==================================================
+   AREA DA DESCRICAO
+   ================================================== */
 
-    left: var(--description-left);
-    top: var(--description-top);
+.sc-card__description {
+  position: absolute;
 
-    width: var(--description-width);
-    height: var(--description-height);
+  top: var(--description-top);
+  bottom: var(--description-bottom);
+  left: var(--description-left);
 
-    color: #38271e;
+  width: var(--description-width);
+  height: auto;
 
-    font-size: 5.5cqw;
-    line-height: 1.25;
+  min-height: 0;
+  max-height: none;
+
+  display: block;
+
+  box-sizing: border-box;
+
+  padding: 0;
+  margin: 0;
+
+  overflow: hidden;
+
+  color: #38271e;
+  font-size: 6.0cqw;
+  line-height: 1.22;
+
+  --description-min-scale: 0.45;
+
+  z-index: 3;
+}
+
+  /* MAGIAS E EQUIPAMENTOS */
+
+  .sc-card--spell,
+  .sc-card--equipment {
+    --description-bottom: 20%;
+  }
+
+  /* CARTAS SEM ATRIBUTOS INFERIORES */
+
+  .sc-card--reaction,
+  .sc-card--item,
+  .sc-card--consumable,
+  .sc-card--aura {
+    --description-bottom: 19%;
+  }
+
+  /* ==================================================
+    CONTEUDO REAL DA DESCRICAO
+    ================================================== */
+
+  .sc-card__description-content {
+    display: block;
+
+    position: relative;
+
+    width: 100%;
+    height: auto;
+
+    min-height: 0;
+    max-height: none;
+
+    padding: 0;
+    margin: 0;
+
+    font-size: inherit;
+    line-height: inherit;
+
+    text-align: left;
 
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    overflow: hidden;
+    word-break: normal;
 
-    z-index: 3;
+    overflow: visible;
+  }
+
+  /* Fallback para descricoes excepcionalmente extensas */
+
+  .sc-card__description[data-overflow='true'] {
+    overflow-y: auto;
+    scrollbar-width: thin;
   }
 
   /* ==================================================
@@ -392,3 +462,45 @@
 .sc-card__inline-icon-fallback {
   font-weight: 700;
 }
+
+
+/* ==================================================
+   PALAVRAS-CHAVE E MECANICAS
+   ================================================== */
+
+   .sc-card__term {
+    font-weight: 700;
+  }
+
+  /* Palavras-chave comuns */
+
+  .sc-card__term--keyword {
+    color: inherit;
+  }
+
+  /* Maldicoes */
+
+  .sc-card__term--curse {
+    color: #b91c1c;
+  }
+
+  /* Bencaos */
+
+  .sc-card__term--blessing {
+    color: #166534;
+  }
+
+
+  /* ==================================================
+   VISUALIZACAO AMPLIADA
+   ================================================== */
+
+@media (min-width: 1024px) {
+  .sc-card-detail-preview {
+    max-width: min(
+      434px,
+      calc(60dvh - 80px)
+    );
+  }
+}
+

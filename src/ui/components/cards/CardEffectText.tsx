@@ -1,10 +1,14 @@
 import { Fragment, useState } from 'react'
 
-import { getStatIconPath } from '../../../shared/utils/assetPaths'
+import {
+  getStatIconPath,
+} from '../../../shared/utils/assetPaths'
 
 import { parseCardText } from './cardTextParser'
 
-import type { CardTextIcon } from './cardTextParser'
+import type {
+  CardTextIcon,
+} from './cardTextParser'
 
 // ==================================================
 // ICONE INDIVIDUAL
@@ -58,21 +62,36 @@ export default function CardEffectText({
   return (
     <>
       {parts.map((part, index) => {
-        if (part.type === 'text') {
-          return (
-            <Fragment key={`text-${index}`}>
-              {part.value}
-            </Fragment>
-          )
-        }
+        switch (part.type) {
+          case 'text':
+            return (
+              <Fragment key={`text-${index}`}>
+                {part.value}
+              </Fragment>
+            )
 
-        return (
-          <InlineIcon
-            key={`${part.icon}-${index}`}
-            icon={part.icon}
-            label={part.label}
-          />
-        )
+          case 'icon':
+            return (
+              <InlineIcon
+                key={`${part.icon}-${index}`}
+                icon={part.icon}
+                label={part.label}
+              />
+            )
+
+          case 'term':
+            return (
+              <strong
+                key={`${part.entry.id}-${index}`}
+                className={[
+                  'sc-card__term',
+                  `sc-card__term--${part.entry.category}`,
+                ].join(' ')}
+              >
+                {part.value}
+              </strong>
+            )
+        }
       })}
     </>
   )

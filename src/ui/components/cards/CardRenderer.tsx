@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import CardEffectText from './CardEffectText'
+import CardDescription from './CardDescription'
 
 import type { CardDefinition } from '../../../shared/types'
 
@@ -241,11 +241,7 @@ export default function CardRenderer({
 
       {/* Descricao */}
 
-      <div className="sc-card__description">
-  <CardEffectText
-    description={card.description}
-  />
-      </div>
+      <CardDescription description={card.description} />
 
       {/* Poder e resistencia */}
 

@@ -1,0 +1,134 @@
+{
+  "keywords": [
+    {
+      "id": "hit",
+      "name": "Acertar",
+      "description": "Ativa seu efeito quando causa dano.",
+      "effectRefs": [
+        {
+          "field": "trigger",
+          "value": "on_hit"
+        }
+      ]
+    },
+    {
+      "id": "protect",
+      "name": "Proteger",
+      "description": "Ativa seu efeito quando previne dano.",
+      "effectRefs": [
+        {
+          "field": "trigger",
+          "value": "on_protect"
+        }
+      ]
+    },
+    {
+      "id": "cast",
+      "name": "Conjurar",
+      "description": "Ativa este efeito ao conjurar esta magia, antes de sua resolução.",
+      "effectRefs": [
+        {
+          "field": "trigger",
+          "value": "on_cast"
+        }
+      ]
+    },
+    {
+      "id": "intensify",
+      "name": "Intensificar",
+      "description": "Você pode pagar um custo adicional para aumentar o efeito da magia para cada vez que o custo for pago.",
+      "effectRefs": [
+        {
+          "field": "trigger",
+          "value": "on_intensify"
+        }
+      ]
+    },
+    {
+      "id": "amplify",
+      "name": "Amplificar",
+      "description": "Você pode pagar um custo adicional para aumentar o efeito da magia.",
+      "effectRefs": [
+        {
+          "field": "trigger",
+          "value": "on_amplify"
+        }
+      ]
+    },
+    {
+      "id": "overflow",
+      "name": "Transbordar",
+      "description": "Aplica o efeito descrito para cada vez que o valor de {RES} exceder em X o {POD} do ataque defendido, sendo X o valor indicado no efeito..",
+      "effectRefs": [
+        {
+          "field": "trigger",
+          "value": "on_overflow"
+        }
+      ]
+    },
+    {
+      "id": "instability",
+      "name": "Instabilidade",
+      "description": "Ativa o efeito se sua saturação for igual ou superior ao valor indicado.",
+      "effectRefs": [
+        {
+          "field": "trigger",
+          "value": "on_instability"
+        }
+      ]
+    },
+    {
+      "id": "exhaust",
+      "name": "Exaurir",
+      "description": "Exaure a carta como parte do custo de ativação de sua habilidade, equipamentos exauridos não podem atacar ou defender.",
+      "effectRefs": [
+        {
+          "field": "exhaust",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "overload",
+      "name": "Sobrecarga",
+      "description": "Permite exceder a capacidade de saturação mediante o pagamento do custo de sobrecarga para cada ponto que sobrepor."
+    }
+  ],
+  "curses": [
+    {
+      "id": "burning",
+      "name": "Queimando",
+      "description": "No final do turno, o jogador perde 1 ponto de vida.",
+      "effectRefs": [
+        {
+          "field": "statusId",
+          "value": "burning"
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "name": "Estresse",
+      "description": "Na fase final do turno, o jogador recebe 1 ponto de saturação.",
+      "effectRefs": [
+        {
+          "field": "statusId",
+          "value": "stress"
+        }
+      ]
+    }
+  ],
+  "blessings": [
+    {
+      "id": "shield",
+      "name": "Escudo",
+      "description": "Previne 1 ponto de dano.",
+      "effectRefs": [
+        {
+          "field": "statusId",
+          "value": "shield"
+        }
+      ]
+    }
+  ]
+}

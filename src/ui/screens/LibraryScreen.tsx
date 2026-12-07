@@ -12,6 +12,10 @@ import { CardRenderer } from '../components/cards'
 import CardFiltersPanel from '../components/cards/CardFilters'
 import CollectionSelector from '../components/cards/CollectionSelector'
 
+import CardDetailModal from '../components/cards/CardDetailModal'
+
+import type { CardDefinition } from '../../shared/types'
+
 import {
   getAllCards,
   getCatalogVersion,
@@ -39,6 +43,9 @@ export default function LibraryScreen() {
   const [sort, setSort] = useState<CardSort>(
     DEFAULT_CARD_SORT,
   )
+
+  const [selectedCard, setSelectedCard] =
+  useState<CardDefinition | null>(null)
 
   const catalogError = getCatalogError()
 
@@ -252,11 +259,23 @@ export default function LibraryScreen() {
                     max-w-[240px] space-y-2"
                 >
                   <div
-                    className="transition-transform
-                      duration-200
+                    className="group relative
+                      transition-transform duration-200
                       motion-safe:hover:-translate-y-1"
                   >
                     <CardRenderer card={card} />
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedCard(card)}
+                      aria-label={`Ampliar carta ${card.name}`}
+                      title="Clique para ampliar"
+                      className="absolute inset-0 z-10
+                        h-full w-full cursor-pointer
+                        rounded-xl border-0 bg-transparent
+                        focus-visible:outline-2
+                        focus-visible:outline-violet-400"
+                    />
                   </div>
 
                   <p
@@ -281,6 +300,16 @@ export default function LibraryScreen() {
           </footer>
         </>
       )}
+
+        {selectedCard && (
+          <CardDetailModal
+            key={selectedCard.id}
+            card={selectedCard}
+            onClose={() => setSelectedCard(null)}
+          />
+        )}
+
+
     </div>
   )
 }
