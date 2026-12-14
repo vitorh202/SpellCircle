@@ -64,6 +64,7 @@ const CARD_TYPE_LABELS: Record<CardType, string> = {
 const SUBTYPE_LABELS: Record<string, string> = {
   offensive: 'Ofensiva',
   defensive: 'Defensiva',
+  auxiliary: 'Auxiliar',
   blessing: 'Bênção',
   curse: 'Maldição',
   focus: 'Foco',

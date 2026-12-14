@@ -45,7 +45,15 @@
     --type-width: 48%;
     --type-height: 5%;
 
+    /* Icones de atributos inexistentes */
 
+    --null-stat-size: 20%;
+
+    --null-power-x: var(--power-x);
+    --null-power-y: 87.5%;
+
+    --null-resistance-x: var(--resistance-x);
+    --null-resistance-y: 87.5%;
 
     /* Descricao */
 
@@ -504,3 +512,41 @@
   }
 }
 
+
+/* ==================================================
+   ATRIBUTOS INEXISTENTES
+   ================================================== */
+
+   .sc-card__null-stat {
+    position: absolute;
+
+    width: var(--null-stat-size);
+    height: auto;
+
+    aspect-ratio: 195 / 197;
+
+    transform: translate(-50%, -50%);
+
+    display: block;
+
+    object-fit: contain;
+
+    pointer-events: none;
+    user-select: none;
+
+    z-index: 4;
+  }
+
+  /* POD inexistente */
+
+  .sc-card__null-stat--power {
+    left: var(--null-power-x);
+    top: var(--null-power-y);
+  }
+
+  /* RES inexistente */
+
+  .sc-card__null-stat--resistance {
+    left: var(--null-resistance-x);
+    top: var(--null-resistance-y);
+  }

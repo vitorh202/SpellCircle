@@ -34,6 +34,28 @@
       ]
     },
     {
+      "id": "ultra",
+      "name": "Ultra magia",
+      "description": "Você só pode ter 1 carta com esse palavra chave no deck.",
+      "effectRefs": [
+        {
+          "field": "trigger",
+          "value": "on_cast"
+        }
+      ]
+    },
+    {
+      "id": "unica",
+      "name": "Única",
+      "description": "Você só pode ter 1 carta com esse nome em seu deck.",
+      "effectRefs": [
+        {
+          "field": "trigger",
+          "value": "on_cast"
+        }
+      ]
+    },
+    {
       "id": "intensify",
       "name": "Intensificar",
       "description": "Você pode pagar um custo adicional para aumentar o efeito da magia para cada vez que o custo for pago.",
@@ -98,7 +120,7 @@
     {
       "id": "burning",
       "name": "Queimando",
-      "description": "No final do turno, o jogador perde 1 ponto de vida.",
+      "description": "Durante sua fase final, destrua esta aura e perca 1 PV.",
       "effectRefs": [
         {
           "field": "statusId",
@@ -109,7 +131,7 @@
     {
       "id": "stress",
       "name": "Estresse",
-      "description": "Na fase final do turno, o jogador recebe 1 ponto de saturação.",
+      "description": "Durante sua fase final, destrua esta aura recebe 1 ponto de saturação.",
       "effectRefs": [
         {
           "field": "statusId",
@@ -122,7 +144,7 @@
     {
       "id": "shield",
       "name": "Escudo",
-      "description": "Previne 1 ponto de dano.",
+      "description": "Se você receberia dano, destrua esta aura e previna 1 de dano.",
       "effectRefs": [
         {
           "field": "statusId",

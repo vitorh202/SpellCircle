@@ -36,7 +36,7 @@
       "element": "fire",
       "collection": "alvorecer",
       "artwork": "0003.webp",
-      "description": "A magia ofensiva alvo recebe +1 de {POD} e “Acertar: crie um queimando no campo do oponente”.",
+      "description": "**Requisito:** Durante a etapa de reação.\n**Efeito:** A magia ofensiva alvo recebe +1 de {POD} e “Acertar: crie um queimando no campo do oponente”.",
       "saturation": 0,
       "effects": []
     },
@@ -64,7 +64,6 @@
       "artwork": "0004.webp",
       "description": "Proteger: crie 2 queimando no campo do oponente.",
       "saturation": 2,
-      "power": 0,
       "resistance": 3,
       "effects": []
     },
@@ -119,6 +118,77 @@
       "description": "Ultra magia, Sobrecarga (2 PV).",
       "saturation": 5,
       "power": 16,
+      "effects": []
+    },
+    {
+      "id": 10,
+      "name": "Esquentar metal",
+      "type": "spell",
+      "subtype": "offensive",
+      "element": "fire",
+      "collection": "alvorecer",
+      "artwork": "0010.webp",
+      "description": "Recebe +X de {POD} onde X e o valor de {RES} da vestimenta do oponente. Se a vestimenta do oponente estiver quebrada ou não tem valor de {RES} recebe -3 de {POD}.",
+      "saturation": 3,
+      "power": 5,
+      "resistance": 2,
+      "effects": []
+    },
+    {
+      "id": 11,
+      "name": "Espada de fogo",
+      "type": "spell",
+      "subtype": "auxiliary",
+      "element": "fire",
+      "collection": "alvorecer",
+      "artwork": "0011.webp",
+      "description": "Seu próximo ataque de foco nesse turno recebe +2 de {POD} e custa -1 de {SAT}.",
+      "saturation": 1,
+      "effects": []
+    },
+    {
+      "id": 12,
+      "name": "Passos infernais",
+      "type": "spell",
+      "subtype": "auxiliary",
+      "element": "fire",
+      "collection": "alvorecer",
+      "artwork": "0012.webp",
+      "description": "Olhe as 3 primeiras cartas do seu deck, você pode adicionar uma carta de {fogo} a mão, o restante volta para o fundo do deck.",
+      "saturation": 3,
+      "effects": []
+    },
+    {
+      "id": 13,
+      "name": "Chama do caos majestosa",
+      "type": "spell",
+      "subtype": "offensive",
+      "element": "fire",
+      "collection": "alvorecer",
+      "artwork": "0013.webp",
+      "description": "Única.\nCrie 3 queimando no campo do oponente.",
+      "saturation": 7,
+      "power": 10,
+      "effects": []
+    },
+    {
+      "id": 14,
+      "name": "Alimentar as chamas",
+      "type": "reaction",
+      "element": "fire",
+      "collection": "alvorecer",
+      "artwork": "0014.webp",
+      "description": "**Requisito:** Uma magia ofensiva de {fogo} acertou o alvo.\n**Efeito:** crie 2 queimando no campo do oponente.",
+      "saturation": 1,
+      "effects": []
+    },
+    {
+      "id": 15,
+      "name": "Óleo incêndio",
+      "type": "item",
+      "collection": "alvorecer",
+      "artwork": "0015.webp",
+      "description": "Crie um queimando no campo do oponente.",
       "effects": []
     }
   ]

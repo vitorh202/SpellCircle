@@ -7,6 +7,7 @@ import {
   getArtworkPath,
   getFramePath,
   getElementIconPath,
+  getStatIconPath,
 } from '../../../shared/utils/assetPaths'
 
 import {
@@ -97,6 +98,7 @@ interface StatBadgeProps {
   display: DisplayStat
 }
 
+
 const STAT_LABELS: Record<StatKind, string> = {
   power: 'POD',
   resistance: 'RES',
@@ -130,6 +132,26 @@ function StatBadge({
         {tooltip}
       </span>
     </div>
+  )
+}
+
+interface NullStatBadgeProps {
+  readonly kind: 'power' | 'resistance'
+}
+
+function NullStatBadge({
+  kind,
+}: NullStatBadgeProps) {
+  return (
+    <img
+      src={getStatIconPath('null.png')}
+      alt={kind === 'power' ? 'Sem POD' : 'Sem RES'}
+      draggable={false}
+      className={[
+        'sc-card__null-stat',
+        `sc-card__null-stat--${kind}`,
+      ].join(' ')}
+    />
   )
 }
 
@@ -245,26 +267,34 @@ export default function CardRenderer({
 
       {/* Poder e resistencia */}
 
-      {(stats.power !== undefined ||
-        stats.resistance !== undefined) && (
-        <div className="sc-card__stats">
+      {(card.type === 'spell' ||
+  card.type === 'equipment') && (
+    <div className="sc-card__stats">
 
-          {stats.power !== undefined && (
-            <StatBadge
-              kind="power"
-              display={stats.power}
-            />
-          )}
+      {/* POD */}
 
-          {stats.resistance !== undefined && (
-            <StatBadge
-              kind="resistance"
-              display={stats.resistance}
-            />
-          )}
-
-        </div>
+      {stats.power !== undefined ? (
+        <StatBadge
+          kind="power"
+          display={stats.power}
+        />
+      ) : (
+        <NullStatBadge kind="power" />
       )}
+
+      {/* RES */}
+
+      {stats.resistance !== undefined ? (
+        <StatBadge
+          kind="resistance"
+          display={stats.resistance}
+        />
+      ) : (
+        <NullStatBadge kind="resistance" />
+      )}
+
+    </div>
+)}
 
     </article>
   )
