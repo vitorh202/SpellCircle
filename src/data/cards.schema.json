@@ -438,7 +438,7 @@
           "enum": [
             "spell",
             "reaction",
-            "equipament",
+            "equipment",
             "item",
             "aura"
           ]
@@ -515,8 +515,8 @@
         {
           "description": "Equipamento",
           "properties": {
-            "type": { "const": "equipament"},
-            "element": false,
+            "type": { "const": "equipment"},
+            "element": true,
             "saturation": false
           },
           "required": [

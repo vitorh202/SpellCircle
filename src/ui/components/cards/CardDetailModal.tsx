@@ -377,13 +377,13 @@ export default function CardDetailModal({
                     </div>
                   </div>
 
-                  <p
+                  <div
                     className="whitespace-pre-wrap
                       text-sm leading-relaxed
                       text-slate-300"
                   >
-                    {entry.description}
-                  </p>
+                    <CardEffectText description={entry.description} />
+                  </div>
                 </article>
               )
             })}

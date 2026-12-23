@@ -23,13 +23,13 @@
       ]
     },
     {
-      "id": "cast",
-      "name": "Conjurar",
-      "description": "Ativa este efeito ao conjurar esta magia, antes de sua resolução.",
+      "id": "break",
+      "name": "Quebrar",
+      "description": "Ativa este efeito quebrando o equipamento, equipamento quebrado perde todos os efeitos.",
       "effectRefs": [
         {
           "field": "trigger",
-          "value": "on_cast"
+          "value": "on_break"
         }
       ]
     },
@@ -80,7 +80,7 @@
     {
       "id": "overflow",
       "name": "Transbordar",
-      "description": "Aplica o efeito descrito para cada vez que o valor de {RES} exceder em X o {POD} do ataque defendido, sendo X o valor indicado no efeito..",
+      "description": "Aplica o efeito descrito para cada vez que o valor de {RES} exceder em X o {POD} do ataque defendido, sendo X o valor indicado no efeito.",
       "effectRefs": [
         {
           "field": "trigger",
@@ -102,10 +102,32 @@
     {
       "id": "exhaust",
       "name": "Exaurir",
-      "description": "Exaure a carta como parte do custo de ativação de sua habilidade, equipamentos exauridos não podem atacar ou defender.",
+      "description": "Exaurir o equipamento como parte do custo de ativação de sua habilidade, equipamentos exauridos não podem atacar ou defender, um equipamento deixa de estar exaurido em sua fase inicial, custos adicionais são exibidos entre ( ).",
       "effectRefs": [
         {
           "field": "exhaust",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "name": "Atacar",
+      "description": "Realiza um ataque com o equipamento, um equipamento que ataca é considerado Exaurido, custos adicionais são exibidos entre ( ).",
+      "effectRefs": [
+        {
+          "field": "attack",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "defend",
+      "name": "Defender",
+      "description": "Você pode defender com esse equipamento em conjuto a uma magia de sua mão.",
+      "effectRefs": [
+        {
+          "field": "defend",
           "value": true
         }
       ]
@@ -129,9 +151,64 @@
       ]
     },
     {
+      "id": "weakness",
+      "name": "Fraqueza",
+      "description": "Suas magias recebem −1 {POD}. Durante sua fase final, destrua esta aura.",
+      "effectRefs": [
+        {
+          "field": "statusId",
+          "value": "weakness"
+        }
+      ]
+    },
+    {
+      "id": "paralysis",
+      "name": "Paralisia",
+      "description": "Durante sua fase inicial, destrua esta aura. Você possui 1 ação a menos neste turno.",
+      "effectRefs": [
+        {
+          "field": "statusId",
+          "value": "paralysis"
+        }
+      ]
+    },
+    {
+      "id": "fragility",
+      "name": "Fragilidade",
+      "description": "Suas magias recebem −1 {RES}. Durante sua fase final, destrua esta aura.",
+      "effectRefs": [
+        {
+          "field": "statusId",
+          "value": "fragility"
+        }
+      ]
+    },
+    {
+      "id": "obstruction",
+      "name": "Obstrução",
+      "description": "Se você recuperaria {SAT}, destrua esta aura e recupere 1 a menos. Consumo proporcional.",
+      "effectRefs": [
+        {
+          "field": "statusId",
+          "value": "obstruction"
+        }
+      ]
+    },
+    {
+      "id": "slow",
+      "name": "Lentidão",
+      "description": "Sua próxima carta Veloz perde Veloz nessa utilização então destrua esta aura.",
+      "effectRefs": [
+        {
+          "field": "statusId",
+          "value": "slow"
+        }
+      ]
+    },
+    {
       "id": "stress",
       "name": "Estresse",
-      "description": "Durante sua fase final, destrua esta aura recebe 1 ponto de saturação.",
+      "description": "Durante sua fase final, destrua esta aura recebe 1 de {SAT}.",
       "effectRefs": [
         {
           "field": "statusId",
@@ -144,11 +221,22 @@
     {
       "id": "shield",
       "name": "Escudo",
-      "description": "Se você receberia dano, destrua esta aura e previna 1 de dano.",
+      "description": "Se você receberia dano, destrua esta aura e previna 1 de dano. Consumo proporcional.",
       "effectRefs": [
         {
           "field": "statusId",
           "value": "shield"
+        }
+      ]
+    },
+    {
+      "id": "fortification",
+      "name": "Fortificação",
+      "description": "Ao defender com uma magia, essa aura quebra e a magia recebe +1 {RES}.",
+      "effectRefs": [
+        {
+          "field": "statusId",
+          "value": "fortification"
         }
       ]
     }

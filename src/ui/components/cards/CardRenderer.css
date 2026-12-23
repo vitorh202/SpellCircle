@@ -202,35 +202,38 @@
      TIPO E SUBTIPO
      ================================================== */
 
-  .sc-card__type {
-    position: absolute;
+     .sc-card__type {
+      position: absolute;
 
-    left: var(--type-left);
-    top: var(--type-top);
+      left: var(--type-left);
+      top: var(--type-top);
 
-    width: var(--type-width);
-    height: var(--type-height);
+      width: var(--type-width);
+      height: var(--type-height);
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
 
-    gap: 0.6cqw;
+      container-type: inline-size;
 
-    color: #38271e;
+      color: #38271e;
 
-    font-size: 3.7cqw;
-    font-weight: 700;
-    line-height: 1.1;
+      font-weight: 700;
+      line-height: 1.1;
 
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+      text-align: center;
+      text-transform: uppercase;
 
-    overflow: hidden;
+      white-space: nowrap;
 
-    z-index: 3;
-  }
+      z-index: 3;
+    }
+
+    .sc-card__type > span {
+      font-size: 7.2cqw;
+      letter-spacing: 0;
+    }
 
   /* ==================================================
      TEXTO DOS EFEITOS

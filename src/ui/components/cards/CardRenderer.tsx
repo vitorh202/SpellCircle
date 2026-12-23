@@ -170,6 +170,15 @@ export default function CardRenderer({
   const typeLabel = getCardTypeLabel(card)
   const subtypeLabel = getCardSubtypeLabel(card)
 
+  const fullTypeLabel = subtypeLabel
+  ? `${typeLabel} — ${subtypeLabel}`
+  : typeLabel
+
+  const typeFontSize = Math.min(
+    7.2,
+    160 / fullTypeLabel.length,
+  )
+
   const stats = getCardDisplayStats(
     card,
     currentValues,
@@ -235,11 +244,9 @@ export default function CardRenderer({
       {/* Tipo e subtipo */}
 
       <div className="sc-card__type">
-        <span>{typeLabel}</span>
-
-        {subtypeLabel && (
-          <span> — {subtypeLabel}</span>
-        )}
+        <span style={{ fontSize: `${typeFontSize}cqw` }}>
+          {fullTypeLabel}
+        </span>
       </div>
 
       {/* Elemento */}
