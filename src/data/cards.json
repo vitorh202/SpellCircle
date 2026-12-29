@@ -612,6 +612,86 @@
       "artwork": "0050.webp",
       "description": "Crie 1 Fortificação no seu campo.",
       "effects": []
+    },
+    {
+      "id": 51,
+      "name": "Explosão luminosa",
+      "type": "spell",
+      "element": "light",
+      "subtype": "offensive",
+      "collection": "alvorecer",
+      "artwork": "0051.webp",
+      "description": "Acertar: Crie 1 Regeneração em seu campo.\nIntensificar ({SAT}): +2 {POD} ou {RES}.",
+      "saturation": 2,
+      "power": 4,
+      "resistance": 2,
+      "effects": []
+    },
+    {
+      "id": 52,
+      "name": "Lanças sagradas",
+      "type": "spell",
+      "element": "light",
+      "subtype": "offensive",
+      "collection": "alvorecer",
+      "artwork": "0052.webp",
+      "description": "Intensificar ({SAT}): +2 {POD} ou {RES}.",
+      "saturation": 3,
+      "power": 6,
+      "resistance": 3,
+      "effects": []
+    },
+    {
+      "id": 53,
+      "name": "Machado dourado",
+      "type": "spell",
+      "element": "light",
+      "subtype": "offensive",
+      "collection": "alvorecer",
+      "artwork": "0053.webp",
+      "description": "Uma vez por turno se essa carta estiver no cemitério, você pode colocar uma carta da sua mão no topo do deck e adicionar essa carta a sua mão.",
+      "saturation": 1,
+      "power": 3,
+      "effects": []
+    },
+    {
+      "id": 54,
+      "name": "O sol",
+      "type": "spell",
+      "element": "light",
+      "subtype": "offensive",
+      "collection": "alvorecer",
+      "artwork": "0054.webp",
+      "description": "Acertar: crie 2 Queimando no campo do oponente.",
+      "saturation": 6,
+      "power": 10,
+      "effects": []
+    },
+    {
+      "id": 55,
+      "name": "Luz Radiante",
+      "type": "spell",
+      "element": "light",
+      "subtype": "offensive",
+      "collection": "alvorecer",
+      "artwork": "0055.webp",
+      "description": "Acertar: Crie 1 Regeneração em seu campo.\nProteger: Crie 1 Escudo em seu campo.",
+      "saturation": 3,
+      "power": 3,
+      "resistance": 4,
+      "effects": []
+    },
+    {
+      "id": 56,
+      "name": "Graça Divina",
+      "type": "spell",
+      "element": "light",
+      "subtype": "offensive",
+      "collection": "alvorecer",
+      "artwork": "0056.webp",
+      "description": "Crie 3 Regeneração e 2 Escudo em seu campo.",
+      "saturation": 2,
+      "effects": []
     }
   ]
 }

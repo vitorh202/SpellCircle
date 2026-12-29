@@ -281,6 +281,11 @@
     --description-bottom: 20%;
   }
 
+  .sc-card--equipment {
+    --name-left: 30%;
+    --name-width: 50%;
+  }
+
   /* CARTAS SEM ATRIBUTOS INFERIORES */
 
   .sc-card--reaction,

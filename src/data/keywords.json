@@ -219,6 +219,17 @@
   ],
   "blessings": [
     {
+      "id": "regeneration",
+      "name": "Regeneração",
+      "description": "Durante sua fase final, destrua esta aura e ganhe 1 PV.",
+      "effectRefs": [
+        {
+          "field": "statusId",
+          "value": "regeneration"
+        }
+      ]
+    },
+    {
       "id": "shield",
       "name": "Escudo",
       "description": "Se você receberia dano, destrua esta aura e previna 1 de dano. Consumo proporcional.",
