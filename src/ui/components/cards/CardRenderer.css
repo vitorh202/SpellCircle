@@ -1,560 +1,475 @@
 /* ==================================================
-   CONFIGURACAO PRINCIPAL
+   CONFIGURACAO PRINCIPAL - NOVA FRAME 1462 x 2048
    ================================================== */
 
-   .sc-card {
-    position: relative;
-
-    width: 100%;
-    aspect-ratio: 971 / 1619;
-
-    container-type: inline-size;
-    isolation: isolate;
-
-    overflow: hidden;
-    background: transparent;
-
-    font-family: Arial, Helvetica, sans-serif;
-
-    user-select: none;
-
-    /* Arte */
-
-    --art-left: 12.5%;
-    --art-top: 18.4%;
-    --art-width: 75%;
-    --art-height: 33.2%;
-
-    /* Nome */
-
-    --name-left: 30%;
-    --name-top: 9.8%;
-    --name-width: 40%;
-    --name-height: 7.4%;
-
-    /* Elemento */
-
-    --element-x: 16.5%;
-    --element-y: 12.5%;
-    --element-size: 19.5%;
-
-    /* Tipo e subtipo */
-
-    --type-left: 26%;
-    --type-top: 52.6%;
-    --type-width: 48%;
-    --type-height: 5%;
-
-    /* Icones de atributos inexistentes */
-
-    --null-stat-size: 20%;
-
-    --null-power-x: var(--power-x);
-    --null-power-y: 87.5%;
-
-    --null-resistance-x: var(--resistance-x);
-    --null-resistance-y: 87.5%;
-
-    /* Descricao */
-
-    --description-left: 12%;
-    --description-width: 76%;
-    --description-top: 60%;
-    --description-bottom: 8%;
-    font-size: 6cqw;
-
-    /* Posicao central dos atributos */
-
-    --saturation-x: 84%;
-    --saturation-y: 12.3%;
-
-    --power-x: 17.5%;
-    --power-y: 88%;
-
-    --resistance-x: 82.5%;
-    --resistance-y: 88%;
-  }
-
-  /* ==================================================
-     CAMADA 1 - ARTE
-     ================================================== */
-
-  .sc-card__artwork {
-    position: absolute;
-
-    left: var(--art-left);
-    top: var(--art-top);
-
-    width: var(--art-width);
-    height: var(--art-height);
-
-    overflow: hidden;
-
-    background: #211b2a;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    z-index: 1;
-  }
-
-  .sc-card__artwork-image {
-    position: absolute;
-    inset: 0;
-
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    object-position: center;
-  }
-
-  .sc-card__art-placeholder {
-    font-size: 3.5cqw;
-    color: #a39aaa;
-    text-align: center;
-  }
-
-  /* ==================================================
-     CAMADA 2 - FRAME
-     ================================================== */
-
-  .sc-card__frame {
-    position: absolute;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    display: block;
-
-    object-fit: fill;
-
-    pointer-events: none;
-
-    z-index: 2;
-  }
-
-  /* ==================================================
-     CAMADA 3 - NOME
-     ================================================== */
-
-  .sc-card__name {
-    position: absolute;
-
-    left: var(--name-left);
-    top: var(--name-top);
-
-    width: var(--name-width);
-    height: var(--name-height);
-
-    margin: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    color: #38271e;
-
-    font-size: 4.4cqw;
-    font-weight: 800;
-    line-height: 1.05;
-
-    text-align: center;
-
-    overflow: hidden;
-    overflow-wrap: anywhere;
-
-    z-index: 3;
-  }
-
-  /* ==================================================
-     ICONE DO ELEMENTO
-     ================================================== */
-
-  .sc-card__element {
-    position: absolute;
-
-    left: var(--element-x);
-    top: var(--element-y);
-
-    transform: translate(-50%, -50%);
-
-    width: var(--element-size);
-    aspect-ratio: 1;
-
-    z-index: 3;
-  }
-
-  .sc-card__element-icon {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: contain;
-  }
-
-  /* ==================================================
-     TIPO E SUBTIPO
-     ================================================== */
-
-     .sc-card__type {
-      position: absolute;
-
-      left: var(--type-left);
-      top: var(--type-top);
-
-      width: var(--type-width);
-      height: var(--type-height);
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      container-type: inline-size;
-
-      color: #38271e;
-
-      font-weight: 700;
-      line-height: 1.1;
-
-      text-align: center;
-      text-transform: uppercase;
-
-      white-space: nowrap;
-
-      z-index: 3;
-    }
-
-    .sc-card__type > span {
-      font-size: 7.2cqw;
-      letter-spacing: 0;
-    }
-
-  /* ==================================================
-     TEXTO DOS EFEITOS
-     ================================================== */
-
-   /* ==================================================
-   AREA DA DESCRICAO
+.sc-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1462 / 2048;
+
+  container-type: inline-size;
+  isolation: isolate;
+  overflow: hidden;
+  background: transparent;
+
+  font-family: Arial, Helvetica, sans-serif;
+  color: #ffffff;
+  user-select: none;
+
+  /* Arte: ligeiramente maior que a abertura transparente do PSD. */
+  --art-left: 2%;
+  --art-top: 1.4%;
+  --art-width: 96%;
+  --art-height: 62.3%;
+
+  /* Nome: caixa central da frame. */
+  --name-left: 4.25%;
+  --name-top: 64.1%;
+  --name-width: 91.5%;
+  --name-height: 10.7%;
+  --name-font-size: 6.56cqw;
+  --name-stroke: 0.55cqw;
+
+  /* Elemento: centro (115, 113) e circulo 210 x 210 px. */
+  --element-x: 7.866%;
+  --element-y: 5.518%;
+  --circle-size: 14.364%;
+  --inner-icon-size: 81.5%;
+
+  /* Marca-d'agua: camada original com 20% de opacidade. */
+  --watermark-left: 36.23%;
+  --watermark-top: 61.39%;
+  --watermark-width: 27.54%;
+  --watermark-height: 35.61%;
+  --watermark-opacity: 0.2;
+
+  /* Tipo e subtipo: abaixo da descricao e entre os atributos. */
+  --type-left: 16%;
+  --type-top: 94.9%;
+  --type-width: 68%;
+  --type-height: 3.8%;
+  --type-font-size: 3.28cqw;
+  --type-stroke: 0.35cqw;
+
+  /* Descricao: tamanho inicial conforme o PSD (48 px). */
+  --description-left: 4.25%;
+  --description-width: 91.5%;
+  --description-top: 77.3%;
+  --description-bottom: 5.8%;
+  --description-font-size: 4.28cqw;
+  --description-min-scale: 0.45;
+
+  /* Centro do cristal de SAT: (1359, 103). */
+  --saturation-x: 92.955%;
+  --saturation-y: 5.029%;
+  --saturation-size: 14.09%;
+
+  /* Centros dos circulos inferiores, conforme o PSD. */
+  --power-x: 7.182%;
+  --power-y: 94.482%;
+  --resistance-x: 92.818%;
+  --resistance-y: 94.873%;
+
+  /* Numeros dos atributos: ajustaveis apos o primeiro teste. */
+  --stat-font-size: 9.4cqw;
+  --saturation-font-size: 6cqw;
+  --stat-stroke: 1cqw;
+}
+
+/* Reserva espaco para o POD e/ou RES somente quando existem,
+   inclusive quando o valor de um deles for zero. */
+.sc-card--has-bottom-stats {
+  --description-bottom: 11.1%;
+}
+
+/* ==================================================
+   CAMADA 1 - ARTE
+   ================================================== */
+
+.sc-card__artwork {
+  position: absolute;
+  left: var(--art-left);
+  top: var(--art-top);
+  width: var(--art-width);
+  height: var(--art-height);
+
+  overflow: hidden;
+  background: #171b26;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 1;
+}
+
+.sc-card__artwork-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.sc-card__art-placeholder {
+  padding: 5%;
+  font-size: 3.5cqw;
+  color: #a39aaa;
+  text-align: center;
+}
+
+/* ==================================================
+   CAMADA 2 - FRAME
+   ================================================== */
+
+.sc-card__frame {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ==================================================
+   CAMADA 3 - MARCA-D'AGUA
+   ================================================== */
+
+.sc-card__watermark {
+  position: absolute;
+  left: var(--watermark-left);
+  top: var(--watermark-top);
+  width: var(--watermark-width);
+  height: var(--watermark-height);
+
+  display: block;
+  object-fit: contain;
+  object-position: center bottom;
+  opacity: var(--watermark-opacity);
+
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ==================================================
+   CAMADA 4 - NOME E TIPO
+   ================================================== */
+
+.sc-card__name,
+.sc-card__type {
+  position: absolute;
+  margin: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+  text-align: center;
+  white-space: normal;
+  overflow: hidden;
+
+  paint-order: stroke fill;
+  text-shadow: 0 0.18cqw 0.35cqw #000000;
+
+  z-index: 4;
+}
+
+.sc-card__name > span,
+.sc-card__type > span {
+  display: block;
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.sc-card__name {
+  left: var(--name-left);
+  top: var(--name-top);
+  width: var(--name-width);
+  height: var(--name-height);
+
+  font-size: var(--name-font-size);
+  font-weight: 800;
+  line-height: 1.05;
+
+  -webkit-text-stroke: var(--name-stroke) #101015;
+}
+
+.sc-card__name > span {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.sc-card__type {
+  left: var(--type-left);
+  top: var(--type-top);
+  width: var(--type-width);
+  height: var(--type-height);
+
+  font-size: var(--type-font-size);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  -webkit-text-stroke: var(--type-stroke) #101015;
+}
+
+/* ==================================================
+   CAMADA 5 - CIRCULO E ICONE DO ELEMENTO
+   ================================================== */
+
+.sc-card__element {
+  position: absolute;
+  left: var(--element-x);
+  top: var(--element-y);
+  transform: translate(-50%, -50%);
+
+  width: var(--circle-size);
+  aspect-ratio: 1;
+
+  display: grid;
+  place-items: center;
+
+  z-index: 5;
+}
+
+/* O mesmo circulo e usado no elemento, POD e RES.
+   A cor vem do asset selecionado no CardRenderer. */
+.sc-card__circle,
+.sc-card__stat-crystal {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.sc-card__element-icon,
+.sc-card__stat-icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  width: var(--inner-icon-size);
+  height: var(--inner-icon-size);
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* ==================================================
+   CAMADA 6 - DESCRICAO E AJUSTE AUTOMATICO
    ================================================== */
 
 .sc-card__description {
   position: absolute;
-
+  left: var(--description-left);
   top: var(--description-top);
   bottom: var(--description-bottom);
-  left: var(--description-left);
-
   width: var(--description-width);
-  height: auto;
 
+  height: auto;
   min-height: 0;
   max-height: none;
 
   display: block;
-
   box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+
+  color: #ffffff;
+  font-size: var(--description-font-size);
+  line-height: 1.22;
+
+  z-index: 4;
+}
+
+.sc-card__description-content {
+  display: block;
+  position: relative;
+
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
 
   padding: 0;
   margin: 0;
 
-  overflow: hidden;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: left;
 
-  color: #38271e;
-  font-size: 6.0cqw;
-  line-height: 1.22;
-
-  --description-min-scale: 0.45;
-
-  z-index: 3;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  overflow: visible;
 }
 
-  /* MAGIAS E EQUIPAMENTOS */
+/* Mantem o fallback do CardDescription existente. */
+.sc-card__description[data-overflow='true'] {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
 
-  .sc-card--spell,
-  .sc-card--equipment {
-    --description-bottom: 20%;
-  }
+/* ==================================================
+   CAMADA 7 - ATRIBUTOS
+   ================================================== */
 
-  .sc-card--equipment {
-    --name-left: 30%;
-    --name-width: 50%;
-  }
+.sc-card__stats {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
 
-  /* CARTAS SEM ATRIBUTOS INFERIORES */
+.sc-card__stat {
+  position: absolute;
+  transform: translate(-50%, -50%);
 
-  .sc-card--reaction,
-  .sc-card--item,
-  .sc-card--consumable,
-  .sc-card--aura {
-    --description-bottom: 19%;
-  }
+  width: var(--circle-size);
+  aspect-ratio: 1;
 
-  /* ==================================================
-    CONTEUDO REAL DA DESCRICAO
-    ================================================== */
+  display: grid;
+  place-items: center;
 
-  .sc-card__description-content {
-    display: block;
+  color: #ffffff;
+  pointer-events: auto;
+}
 
-    position: relative;
+.sc-card__stat--power {
+  left: var(--power-x);
+  top: var(--power-y);
+}
 
-    width: 100%;
-    height: auto;
+.sc-card__stat--resistance {
+  left: var(--resistance-x);
+  top: var(--resistance-y);
+}
 
-    min-height: 0;
-    max-height: none;
+.sc-card__stat--saturation {
+  left: var(--saturation-x);
+  top: var(--saturation-y);
+  width: var(--saturation-size);
+}
 
-    padding: 0;
-    margin: 0;
+.sc-card__stat-number {
+  position: relative;
+  z-index: 1;
 
-    font-size: inherit;
-    line-height: inherit;
+  font-size: var(--stat-font-size);
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 
-    text-align: left;
+  -webkit-text-stroke: var(--stat-stroke) #101015;
+  paint-order: stroke fill;
+  text-shadow: 0 0.45cqw 0.6cqw #000000;
+}
 
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    word-break: normal;
+.sc-card__stat--saturation .sc-card__stat-number {
+  font-size: var(--saturation-font-size);
+}
 
-    overflow: visible;
-  }
+/* Evita que valores de tres ou mais caracteres dominem o icone. */
+.sc-card__stat .sc-card__stat-number[data-compact='true'] {
+  font-size: min(var(--stat-font-size), 6.2cqw);
+}
 
-  /* Fallback para descricoes excepcionalmente extensas */
+/* Buffs e debuffs dinamicos */
 
-  .sc-card__description[data-overflow='true'] {
-    overflow-y: auto;
-    scrollbar-width: thin;
-  }
+.sc-card__stat--base {
+  color: #ffffff;
+}
 
-  /* ==================================================
-     CONTAINER DOS ATRIBUTOS
-     ================================================== */
+.sc-card__stat--buff {
+  color: #65ff75;
+}
 
-  .sc-card__stats {
-    position: absolute;
-    inset: 0;
+.sc-card__stat--debuff {
+  color: #ff5252;
+}
 
-    pointer-events: none;
+/* ==================================================
+   ACESSIBILIDADE
+   ================================================== */
 
-    z-index: 4;
-  }
+.sc-card__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 
-  /* ==================================================
-     ATRIBUTOS
-     ================================================== */
-
-  .sc-card__stat {
-    position: absolute;
-
-    transform: translate(-50%, -50%);
-
-    width: 19%;
-    height: 11%;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: transparent;
-
-    pointer-events: auto;
-
-    z-index: 4;
-  }
-
-  /* POD - espada inferior esquerda */
-
-  .sc-card__stat--power {
-    left: var(--power-x);
-    top: var(--power-y);
-  }
-
-  /* RES - escudo inferior direito */
-
-  .sc-card__stat--resistance {
-    left: var(--resistance-x);
-    top: var(--resistance-y);
-  }
-
-  /* SAT - simbolo superior direito */
-
-  .sc-card__stat--saturation {
-    left: var(--saturation-x);
-    top: var(--saturation-y);
-  }
-
-  /* ==================================================
-     NUMEROS DOS ATRIBUTOS
-     ================================================== */
-
-  .sc-card__stat-number {
-    position: relative;
-
-    font-size: 12cqw;
-    font-weight: 900;
-    line-height: 1;
-
-    font-variant-numeric: tabular-nums;
-
-    -webkit-text-stroke: 1.1cqw #171019;
-
-    paint-order: stroke fill;
-
-    text-shadow: 0 0.7cqw 0.8cqw #000;
-  }
-
-  /* Tamanho especifico da saturacao */
-
-  .sc-card__stat--saturation
-  .sc-card__stat-number {
-    font-size: 10.5cqw;
-  }
-
-  /* ==================================================
-     BUFFS E DEBUFFS
-     ================================================== */
-
-  .sc-card__stat--base {
-    color: #ffffff;
-  }
-
-  .sc-card__stat--buff {
-    color: #65ff75;
-  }
-
-  .sc-card__stat--debuff {
-    color: #ff5252;
-  }
-
-  /* ==================================================
-     ACESSIBILIDADE
-     ================================================== */
-
-  .sc-card__sr-only {
-    position: absolute;
-
-    width: 1px;
-    height: 1px;
-
-    padding: 0;
-    margin: -1px;
-
-    overflow: hidden;
-
-    clip-path: inset(50%);
-
-    white-space: nowrap;
-
-    border: 0;
-  }
-
-  /* ==================================================
+/* ==================================================
    ICONES NOS TEXTOS DOS EFEITOS
    ================================================== */
 
 .sc-card__inline-icon {
   display: inline-block;
-
   height: 1.15em;
   width: auto;
-
   object-fit: contain;
-
   vertical-align: -0.15em;
-
   margin: 0 0.05em;
-
   user-select: none;
 }
-
-/* Caso a imagem nao seja encontrada */
 
 .sc-card__inline-icon-fallback {
   font-weight: 700;
 }
 
-
 /* ==================================================
    PALAVRAS-CHAVE E MECANICAS
    ================================================== */
 
-   .sc-card__term {
-    font-weight: 700;
-  }
+.sc-card__term {
+  font-weight: 700;
+}
 
-  /* Palavras-chave comuns */
+.sc-card__term--keyword {
+  color: inherit;
+}
 
-  .sc-card__term--keyword {
-    color: inherit;
-  }
+/* Mantem as cores anteriores fora da carta (ex.: painel do modal). */
+.sc-card__term--curse {
+  color: #b91c1c;
+}
 
-  /* Maldicoes */
+.sc-card__term--blessing {
+  color: #166534;
+}
 
-  .sc-card__term--curse {
-    color: #b91c1c;
-  }
+/* Contraste adequado ao novo fundo escuro da carta. */
+.sc-card .sc-card__term--curse {
+  color: #ff7777;
+}
 
-  /* Bencaos */
+.sc-card .sc-card__term--blessing {
+  color: #7ce6a1;
+}
 
-  .sc-card__term--blessing {
-    color: #166534;
-  }
-
-
-  /* ==================================================
+/* ==================================================
    VISUALIZACAO AMPLIADA
    ================================================== */
 
 @media (min-width: 1024px) {
   .sc-card-detail-preview {
-    max-width: min(
-      434px,
-      calc(60dvh - 80px)
-    );
+    max-width: min(434px, calc(71.3867dvh - 80px));
   }
 }
-
-
-/* ==================================================
-   ATRIBUTOS INEXISTENTES
-   ================================================== */
-
-   .sc-card__null-stat {
-    position: absolute;
-
-    width: var(--null-stat-size);
-    height: auto;
-
-    aspect-ratio: 195 / 197;
-
-    transform: translate(-50%, -50%);
-
-    display: block;
-
-    object-fit: contain;
-
-    pointer-events: none;
-    user-select: none;
-
-    z-index: 4;
-  }
-
-  /* POD inexistente */
-
-  .sc-card__null-stat--power {
-    left: var(--null-power-x);
-    top: var(--null-power-y);
-  }
-
-  /* RES inexistente */
-
-  .sc-card__null-stat--resistance {
-    left: var(--null-resistance-x);
-    top: var(--null-resistance-y);
-  }

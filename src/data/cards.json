@@ -89,7 +89,7 @@
       "element": "fire",
       "collection": "alvorecer",
       "artwork": "0009.webp",
-      "description": "Conjurar: crie 2 Queimando em seu campo.\nSobrecarga (1 PV).",
+      "description": "Crie 2 Queimando em seu campo.\nSobrecarga (1 PV).",
       "saturation": 2,
       "power": 6,
       "effects": []
@@ -686,7 +686,7 @@
       "name": "Graça Divina",
       "type": "spell",
       "element": "light",
-      "subtype": "offensive",
+      "subtype": "auxiliary",
       "collection": "alvorecer",
       "artwork": "0056.webp",
       "description": "Crie 3 Regeneração e 2 Escudo em seu campo.",
